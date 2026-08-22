@@ -1,0 +1,6 @@
+{
+  "name": "AA Car Rental",
+  "description": "Self-drive car rental in Goa. Clean hatchbacks, sedans, SUVs & 7-seaters with instant WhatsApp booking and airport delivery.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
