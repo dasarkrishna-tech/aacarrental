@@ -34,16 +34,18 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Setup Pages
+        id: pages
+        uses: actions/configure-pages@v4
+
       - name: Build project
         run: npm run build
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
 
-      - name: Ensure 404.html and .nojekyll in dist
+      - name: Ensure .nojekyll in dist
         run: |
-          cp dist/index.html dist/404.html || true
           touch dist/.nojekyll
-
-      - name: Setup Pages
-        uses: actions/configure-pages@v4
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
