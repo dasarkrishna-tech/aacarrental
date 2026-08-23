@@ -13,6 +13,12 @@ export function getAssetUrl(path: string): string {
     return path;
   }
 
+  const base = import.meta.env.BASE_URL;
+  // If path is already prefixed with base URL or starts with assets, return as-is
+  if (base && base !== '/' && base !== './' && path.startsWith(base)) {
+    return path;
+  }
+
   // Remove leading slash if any
   const cleanPath = path.startsWith('/') ? path.slice(1) : path;
 
@@ -29,7 +35,6 @@ export function getAssetUrl(path: string): string {
     }
   }
 
-  const base = import.meta.env.BASE_URL;
   if (base && base !== '/' && base !== './') {
     const normalizedBase = base.endsWith('/') ? base : `${base}/`;
     if (cleanPath.startsWith(normalizedBase.replace(/^\//, ''))) {

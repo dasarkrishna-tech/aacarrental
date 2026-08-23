@@ -181,12 +181,8 @@ export function CarDetailPage({ slug }: CarDetailPageProps) {
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     const target = e.currentTarget;
-                    const primaryFallback = vehicle.images[0] ? getAssetUrl(vehicle.images[0]) : '';
-                    if (primaryFallback && target.src !== primaryFallback) {
-                      target.src = primaryFallback;
-                    } else {
-                      target.src = getCarFallbackSvg(vehicle.name, vehicle.category);
-                    }
+                    target.onerror = null;
+                    target.src = getCarFallbackSvg(vehicle.name, vehicle.category);
                   }}
                   className="w-full h-full object-contain drop-shadow-md transition-all duration-300"
                 />

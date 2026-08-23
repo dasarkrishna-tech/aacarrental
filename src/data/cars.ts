@@ -1,4 +1,14 @@
 import { Vehicle } from '../types';
+import balenoImg from '../assets/images/baleno_car_1787499632318.jpg';
+import brezzaImg from '../assets/images/brezza_suv_1787499653035.jpg';
+import cretaImg from '../assets/images/creta_venue_1787499732541.jpg';
+import dzireImg from '../assets/images/dzire_sedan_1787499747942.jpg';
+import ertigaImg from '../assets/images/ertiga_mpv_1787499681594.jpg';
+import glanzaImg from '../assets/images/glanza_hatch_1787499761111.jpg';
+import i10Img from '../assets/images/i10_nios_1787499719956.jpg';
+import innovaImg from '../assets/images/innova_crysta_1787499694305.jpg';
+import swiftImg from '../assets/images/swift_car_1787499666135.jpg';
+import tharImg from '../assets/images/thar_suv_1787499707751.jpg';
 
 export const VEHICLES: Vehicle[] = [
   {
@@ -18,9 +28,9 @@ export const VEHICLES: Vehicle[] = [
     deposit: '₹2,000 (Refundable upon vehicle return)',
     engine: '1.2L K-Series DualJet Petrol',
     images: [
-      '/cars/baleno-manual.png',
-      '/cars/baleno-auto.png',
-      '/cars/glanza-auto.png'
+      balenoImg,
+      glanzaImg,
+      swiftImg
     ],
     description: 'The Maruti Suzuki Baleno Manual is an economical, spacious, and highly efficient premium hatchback for exploring Goa. Features a crisp 5-speed manual gearbox, expansive rear legroom, and powerful air-conditioning for beach hopping.',
     highlights: [
@@ -55,9 +65,9 @@ export const VEHICLES: Vehicle[] = [
     deposit: '₹2,000 (Refundable upon vehicle return)',
     engine: '1.2L K-Series DualJet',
     images: [
-      '/cars/baleno-auto.png',
-      '/cars/baleno-manual.png',
-      '/cars/glanza-auto.png'
+      balenoImg,
+      glanzaImg,
+      swiftImg
     ],
     description: 'The Maruti Suzuki Baleno Automatic combines premium hatchback styling with seamless automatic shifting. Highly maneuverable in tight beach lanes like Anjuna and Calangute with zero clutch fatigue.',
     highlights: [
@@ -92,9 +102,9 @@ export const VEHICLES: Vehicle[] = [
     deposit: '₹2,500 (Refundable upon vehicle return)',
     engine: '1.5L K15C Smart Petrol',
     images: [
-      '/cars/brezza-auto.png',
-      '/cars/venue-auto.png',
-      '/cars/creta-auto.jpg'
+      brezzaImg,
+      cretaImg,
+      tharImg
     ],
     description: 'The Maruti Suzuki Brezza Manual SUV offers commanding road visibility, 200mm high ground clearance, and an SUV stance that easily navigates speed humps and beach trail approaches across North and South Goa.',
     highlights: [
@@ -129,9 +139,9 @@ export const VEHICLES: Vehicle[] = [
     deposit: '₹2,500 (Refundable upon vehicle return)',
     engine: '1.5L K15C Smart Hybrid',
     images: [
-      '/cars/ertiga.jpg',
-      '/cars/old-ertiga.png',
-      '/cars/innova-crysta-7-seater.png'
+      ertigaImg,
+      innovaImg,
+      brezzaImg
     ],
     description: 'The Maruti Suzuki Ertiga Manual is the smart choice for medium-to-large families seeking an economical 7-seater car rental in Goa. Featuring smart hybrid efficiency, comfortable split-folding seats, and roof-mounted AC.',
     highlights: [
@@ -166,9 +176,9 @@ export const VEHICLES: Vehicle[] = [
     deposit: '₹3,000 (Refundable upon vehicle return)',
     engine: '2.4L GD Turbo Diesel',
     images: [
-      '/cars/innova-crysta-7-seater.png',
-      '/cars/innova-crysta-auto.png',
-      '/cars/innova-crysta-8-seater.png'
+      innovaImg,
+      ertigaImg,
+      tharImg
     ],
     description: 'The Toyota Innova Crysta Manual 7 Seater is the gold standard for group travel, family holidays, and airport transfers in Goa. Boasting captain seats, strong diesel torque, and tri-zone cooling across all rows.',
     highlights: [
@@ -203,9 +213,9 @@ export const VEHICLES: Vehicle[] = [
     deposit: '₹3,500 (Refundable upon vehicle return)',
     engine: '2.8L / 2.4L Turbo Diesel',
     images: [
-      '/cars/innova-crysta-auto.png',
-      '/cars/innova-crysta-7-seater.png',
-      '/cars/innova-crysta-8-seater.png'
+      innovaImg,
+      ertigaImg,
+      tharImg
     ],
     description: 'The premier luxury 7-seater self-drive vehicle in Goa. Featuring a silky automatic diesel transmission, plush captain seating, leather-accented cabin, and maximum safety with up to 7 airbags for executive travel.',
     highlights: [
@@ -240,9 +250,9 @@ export const VEHICLES: Vehicle[] = [
     deposit: '₹4,000 (Refundable upon vehicle return)',
     engine: '2.2L mHawk Turbo Diesel',
     images: [
-      '/cars/thar-auto.png',
-      '/cars/creta-auto.jpg',
-      '/cars/brezza-auto.png'
+      tharImg,
+      cretaImg,
+      brezzaImg
     ],
     description: 'Experience the ultimate Goa holiday vibe with the iconic Mahindra Thar 4x4 Automatic. Featuring rugged off-road styling, high seating stance, convertible hardtop comfort, and chilling air conditioning.',
     highlights: [

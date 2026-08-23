@@ -39,12 +39,8 @@ export function CarCard({ vehicle }: CarCardProps) {
           referrerPolicy="no-referrer"
           onError={(e) => {
             const target = e.currentTarget;
-            const altSrc = vehicle.images[1] ? getAssetUrl(vehicle.images[1]) : '';
-            if (altSrc && target.src !== altSrc) {
-              target.src = altSrc;
-            } else {
-              target.src = fallbackSvg;
-            }
+            target.onerror = null;
+            target.src = fallbackSvg;
           }}
           className="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-500"
         />
