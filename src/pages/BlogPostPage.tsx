@@ -105,7 +105,7 @@ export function BlogPostPage({ slug }: BlogPostPageProps) {
 
         {/* Hero Featured Image */}
         <div className="aspect-[16/9] rounded-2xl overflow-hidden bg-slate-100 my-8 shadow-sm border border-slate-200">
-          <img src={post.image} alt={post.title} className="w-full h-full object-cover" />
+          <img src={post.image} alt={post.title} referrerPolicy="no-referrer" className="w-full h-full object-cover" />
         </div>
 
         {/* Article Body Content */}

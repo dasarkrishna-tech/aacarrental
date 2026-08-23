@@ -9,6 +9,7 @@ import { FAQAccordion } from '../components/FAQAccordion';
 import { SEOHead } from '../components/SEOHead';
 import { getVehicleSchema } from '../utils/schema';
 import { BUSINESS_INFO, createWhatsAppBooking, createVehicleQuickWhatsApp } from '../utils/whatsapp';
+import { getAssetUrl, getCarFallbackSvg } from '../utils/assets';
 import {
   Fuel,
   Users,
@@ -175,15 +176,16 @@ export function CarDetailPage({ slug }: CarDetailPageProps) {
             <div className="bg-white rounded-2xl border border-slate-200 p-3 shadow-xs space-y-3">
               <div className="relative aspect-[16/10] rounded-xl overflow-hidden bg-gradient-to-b from-slate-50 via-slate-100/70 to-slate-100 flex items-center justify-center p-4">
                 <img
-                  src={vehicle.images[activeImageIndex] || vehicle.images[0]}
+                  src={getAssetUrl(vehicle.images[activeImageIndex] || vehicle.images[0]) || getCarFallbackSvg(vehicle.name, vehicle.category)}
                   alt={`${vehicle.name} self drive car rental in Goa`}
                   referrerPolicy="no-referrer"
                   onError={(e) => {
                     const target = e.currentTarget;
-                    if (vehicle.images[0] && target.src !== vehicle.images[0]) {
-                      target.src = vehicle.images[0];
+                    const primaryFallback = vehicle.images[0] ? getAssetUrl(vehicle.images[0]) : '';
+                    if (primaryFallback && target.src !== primaryFallback) {
+                      target.src = primaryFallback;
                     } else {
-                      target.src = 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1200&q=80';
+                      target.src = getCarFallbackSvg(vehicle.name, vehicle.category);
                     }
                   }}
                   className="w-full h-full object-contain drop-shadow-md transition-all duration-300"
@@ -204,9 +206,12 @@ export function CarDetailPage({ slug }: CarDetailPageProps) {
                       }`}
                     >
                       <img
-                        src={img}
+                        src={getAssetUrl(img) || getCarFallbackSvg(vehicle.name, vehicle.category)}
                         alt={`${vehicle.name} photo ${idx + 1}`}
                         referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          e.currentTarget.src = getCarFallbackSvg(vehicle.name, vehicle.category);
+                        }}
                         className="w-full h-full object-contain"
                       />
                     </button>

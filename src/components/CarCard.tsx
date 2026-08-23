@@ -3,6 +3,7 @@ import { Vehicle } from '../types';
 import { useRouter } from '../context/RouterContext';
 import { Fuel, Users, Shield, Cog, MessageSquare, ArrowRight, Sparkles } from 'lucide-react';
 import { createVehicleQuickWhatsApp } from '../utils/whatsapp';
+import { getAssetUrl, getCarFallbackSvg } from '../utils/assets';
 
 interface CarCardProps {
   vehicle: Vehicle;
@@ -19,6 +20,8 @@ export function CarCard({ vehicle }: CarCardProps) {
 
   const whatsAppUrl = createVehicleQuickWhatsApp(vehicle.name, vehicle.pricePerDay);
 
+  const fallbackSvg = getCarFallbackSvg(vehicle.name, vehicle.category);
+
   return (
     <div
       id={`car-card-${vehicle.slug}`}
@@ -30,16 +33,17 @@ export function CarCard({ vehicle }: CarCardProps) {
         onClick={handleDetailsClick}
       >
         <img
-          src={vehicle.images[0]}
+          src={getAssetUrl(vehicle.images[0]) || fallbackSvg}
           alt={`${vehicle.name} self drive car rental in Goa`}
           loading="lazy"
           referrerPolicy="no-referrer"
           onError={(e) => {
             const target = e.currentTarget;
-            if (vehicle.images[1] && target.src !== vehicle.images[1]) {
-              target.src = vehicle.images[1];
+            const altSrc = vehicle.images[1] ? getAssetUrl(vehicle.images[1]) : '';
+            if (altSrc && target.src !== altSrc) {
+              target.src = altSrc;
             } else {
-              target.src = 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=1000&q=80';
+              target.src = fallbackSvg;
             }
           }}
           className="w-full h-full object-contain drop-shadow-md group-hover:scale-105 transition-transform duration-500"

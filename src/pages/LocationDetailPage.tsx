@@ -86,6 +86,7 @@ export function LocationDetailPage({ slug }: LocationDetailPageProps) {
             <img
               src={location.heroImage}
               alt={`Car rental in ${location.name}, Goa`}
+              referrerPolicy="no-referrer"
               className="w-full h-full object-cover"
             />
           </div>
@@ -352,6 +353,7 @@ export function LocationsHubPage() {
                     src={loc.heroImage}
                     alt={`Car rental in ${loc.name}, Goa`}
                     loading="lazy"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-3 left-3 flex items-center gap-1.5">
